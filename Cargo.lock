@@ -1394,7 +1394,7 @@ dependencies = [
 [[package]]
 name = "mnemosyne"
 version = "0.1.0"
-source = "git+https://github.com/arewelazeryet/mnemosyne.git#87742487d0f7d821e6dff62cbc123c9fddb0029b"
+source = "git+https://github.com/arewelazeryet/mnemosyne.git#c371df09e636b7a0bb7d2bd0932747f5d4bedc45"
 dependencies = [
  "bigdecimal",
  "chrono",
@@ -1416,7 +1416,7 @@ dependencies = [
 [[package]]
 name = "mnemosyne-cache"
 version = "0.1.0"
-source = "git+https://github.com/arewelazeryet/mnemosyne.git#87742487d0f7d821e6dff62cbc123c9fddb0029b"
+source = "git+https://github.com/arewelazeryet/mnemosyne.git#c371df09e636b7a0bb7d2bd0932747f5d4bedc45"
 dependencies = [
  "redis",
  "serde",
@@ -1426,7 +1426,7 @@ dependencies = [
 [[package]]
 name = "mnemosyne-macros"
 version = "0.1.0"
-source = "git+https://github.com/arewelazeryet/mnemosyne.git#87742487d0f7d821e6dff62cbc123c9fddb0029b"
+source = "git+https://github.com/arewelazeryet/mnemosyne.git#c371df09e636b7a0bb7d2bd0932747f5d4bedc45"
 dependencies = [
  "futures",
  "proc-macro2",

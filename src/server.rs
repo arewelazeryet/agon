@@ -119,16 +119,34 @@ impl Server {
                     .wrap_err("Failed to fetch performance ranking page")?;
 
                 let mut rows = Vec::new();
-
                 for entry in response.ranking {
+                    let statistics = entry.statistics.unwrap();
+
                     rows.push(PerformanceRankingRow {
                         fetched_at,
-                        user_id: entry.user_id as i64,
+                        user_id: entry.user_id.into(),
                         user_name: entry.username.into_string(),
-                        mode,
-                        rank: entry.statistics.clone().unwrap().global_rank.unwrap() as i32,
-                        pp: entry.statistics.unwrap().pp as f64,
                         country_code: entry.country_code.into_string(),
+                        accuracy: statistics.accuracy as f64,
+                        count_300: statistics.count_300 as i32,
+                        count_100: statistics.count_100 as i32,
+                        count_50: statistics.count_50 as i32,
+                        count_miss: statistics.count_miss as i32,
+                        ss_count: statistics.grade_counts.ss as i32,
+                        ssh_count: statistics.grade_counts.ssh as i32,
+                        s_count: statistics.grade_counts.s as i32,
+                        sh_count: statistics.grade_counts.sh as i32,
+                        a_count: statistics.grade_counts.a as i32,
+                        max_combo: statistics.max_combo as i32,
+                        playcount: statistics.playcount as i32,
+                        playtime: statistics.playtime as i32,
+                        ranked_score: statistics.ranked_score as i64,
+                        replays_watched: statistics.replays_watched as i32,
+                        total_hits: statistics.total_hits as i32,
+                        total_score: statistics.total_score as i64,
+                        mode,
+                        rank: statistics.global_rank.unwrap() as i32,
+                        pp: statistics.pp as f64,
                     });
                 }
 
