@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily agon fetch for osu (00:00)
+
+[Timer]
+OnCalendar=*-*-* 00:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

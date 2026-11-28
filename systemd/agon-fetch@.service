@@ -1,0 +1,10 @@
+[Unit]
+Description=Agon ranking fetch for variant %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/agon
+EnvironmentFile=/opt/agon/.env
+ExecStart=/opt/agon/fetch.sh %i

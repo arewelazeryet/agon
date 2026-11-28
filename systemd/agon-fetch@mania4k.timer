@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily agon fetch for mania4k (16:00)
+
+[Timer]
+OnCalendar=*-*-* 16:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
